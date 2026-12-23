@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrumpBoli: Callbreak Card Game — Play Offline, Online &amp; With Friends</title>
+<meta name="description" content="TrumpBoli: Callbreak Card Game for Android. Bid & choose your trump, play offline practice, instant online quick-match, private friend rooms and live voice chat. Free on Google Play.">
+<meta name="theme-color" content="#17082b">
+<link rel="canonical" href="https://manojmahan.github.io/trumpboli/">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrumpBoli">
+<meta property="og:title" content="TrumpBoli: Callbreak Card Game">
+<meta property="og:description" content="4-player Callbreak. Bid &amp; choose your trump. Offline, online quick-match &amp; private friend rooms with voice chat. Free on Google Play.">
+<meta property="og:url" content="https://manojmahan.github.io/trumpboli/">
+<meta property="og:image" content="https://manojmahan.github.io/trumpboli/assets/feature-graphic.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrumpBoli: Callbreak Card Game">
+<meta name="twitter:description" content="Bid &amp; choose your trump. Play offline, online &amp; with friends — with voice chat. Free on Google Play.">
+<meta name="twitter:image" content="https://manojmahan.github.io/trumpboli/assets/feature-graphic.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"TrumpBoli: Callbreak Card Game","operatingSystem":"Android","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"downloadUrl":"https://play.google.com/store/apps/details?id=com.trumpboli.game","image":"https://manojmahan.github.io/trumpboli/assets/icon-512.webp","description":"4-player Callbreak card game. Bid and choose your trump, play offline practice, instant online quick-match and private friend rooms with live voice chat."}
+</script>
+<style>
+:root{
+  --bg:#17082b; --bg2:#2a1245; --purple:#3b1a5e; --gold:#f5c451; --gold2:#ffe29a;
+  --cream:#fff6e0; --muted:#cbb8e8; --card:rgba(255,255,255,.06); --line:rgba(245,196,81,.35);
+  --green:#0b6b3a; --red:#ff5a6e; --radius:20px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--cream);
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(245,196,81,.18), transparent 60%),
+    radial-gradient(800px 600px at -10% 30%, rgba(124,58,237,.35), transparent 60%),
+    radial-gradient(700px 500px at 110% 70%, rgba(219,39,119,.16), transparent 60%),
+    linear-gradient(180deg,#17082b 0%,#241038 45%,#17082b 100%);
+  overflow-x:hidden;}
+a{color:inherit} img{max-width:100%;display:block}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.serif{font-family:"Playfair Display",Georgia,serif}
+
+/* floating suits + sparkles */
+.suits{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.suits span{position:absolute;color:rgba(245,196,81,.14);font-size:44px;animation:float 14s ease-in-out infinite}
+.suits span:nth-child(1){top:8%;left:4%} .suits span:nth-child(2){top:18%;right:6%;animation-delay:-3s;color:rgba(255,90,110,.16)}
+.suits span:nth-child(3){top:55%;left:3%;animation-delay:-6s} .suits span:nth-child(4){top:72%;right:4%;animation-delay:-9s;color:rgba(255,255,255,.10)}
+.suits span:nth-child(5){top:38%;right:12%;animation-delay:-12s;font-size:28px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(23,8,43,.78);border-bottom:1px solid rgba(245,196,81,.18)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.02em}
+.logo img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.logo small{display:block;font-size:11px;color:var(--gold);letter-spacing:.22em;font-weight:700}
+.nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav nav a{text-decoration:none} .nav nav a:hover{color:var(--gold2)}
+@media(max-width:760px){.nav nav{display:none}}
+
+/* Google Play button */
+.gplay{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:9px 18px 9px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+  transition:transform .15s ease, box-shadow .15s ease}
+.gplay:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.gplay svg{width:26px;height:28px;flex:none}
+.gplay .small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d8d8d8;line-height:1}
+.gplay .big{display:block;font-size:19px;font-weight:600;line-height:1.15}
+.gplay.large{padding:13px 24px 13px 18px;border-radius:14px}
+.gplay.large svg{width:32px;height:35px}.gplay.large .big{font-size:23px}
+
+/* hero */
+.hero{position:relative;z-index:1;padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(245,196,81,.10);
+  color:var(--gold2);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.04;margin:18px 0 8px;font-weight:800}
+h1 .gold{background:linear-gradient(90deg,#ffe29a,#f5c451 45%,#ff9d5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-family:"Playfair Display",serif;font-size:clamp(18px,2.4vw,24px);color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+.lede{font-size:17px;line-height:1.75;color:#e9dcff;max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px}
+.pill{border:1px solid rgba(245,196,81,.5);background:rgba(59,26,94,.65);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta-note{font-size:13px;color:var(--muted)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:13.5px;color:var(--muted);font-weight:600}
+.meta-row b{color:var(--cream)}
+.hero-icon{width:104px;height:104px;border-radius:26px;border:2px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 6px rgba(245,196,81,.08);margin-bottom:6px}
+
+/* screen frame + carousel */
+.screen-card{position:relative}
+.screen-frame{background:linear-gradient(160deg,#3b1a5e,#17082b);border:1px solid var(--line);border-radius:22px;
+  padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(245,196,81,.12)}
+.screen-frame img.shot{border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in}
+.screen-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 6px 4px}
+.screen-caption strong{font-size:15px}.screen-caption span{color:var(--muted);font-size:13px}
+.dots{display:flex;gap:7px}.dots button{width:9px;height:9px;border-radius:99px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
+.dots button.on{background:var(--gold);width:26px}
+.arrow{position:absolute;top:44%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(23,8,43,.85);color:var(--gold2);font-size:20px;cursor:pointer;z-index:2}
+.arrow.prev{left:-16px}.arrow.next{right:-16px}.arrow:hover{background:var(--gold);color:#17082b}
+@media(max-width:560px){.arrow.prev{left:2px}.arrow.next{right:2px}}
+.badge-float{position:absolute;right:-10px;top:-18px;background:linear-gradient(135deg,#ffe29a,#f5a623);color:#2a1503;
+  font-weight:900;font-size:12.5px;padding:10px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:rotate(3deg);z-index:3}
+
+/* sections */
+section{position:relative;z-index:1;padding:56px 0}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;line-height:1.15}
+h2 .gold{color:var(--gold)}
+.section-sub{color:var(--muted);max-width:680px;line-height:1.7;margin:0 0 28px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+.feature-graphic{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);width:100%}
+
+.grid{display:grid;gap:18px}
+.grid3{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:24px;
+  transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.card .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(245,196,81,.25),rgba(245,196,81,.06));border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px}
+
+/* gallery */
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.thumbs{grid-template-columns:repeat(2,1fr)}}
+.thumb{border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#000;padding:0}
+.thumb img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.thumb:hover,.thumb.on{border-color:var(--gold)}
+.thumb figcaption{background:rgba(23,8,43,.92);color:var(--cream);font-size:12.5px;font-weight:700;padding:9px 11px;text-align:left}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:30px 24px 24px}
+.step .num{position:absolute;top:-18px;left:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffe29a,#f0a832);color:#2a1503;font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.step h3{margin:8px 0 8px}.step p{color:var(--muted);line-height:1.65;margin:0;font-size:14.5px}
+
+/* languages */
+.langs{display:flex;flex-wrap:wrap;gap:10px}
+.lang{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+.lang:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* faq */
+.faq details{background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:0 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);line-height:1.7;margin:0 0 18px;font-size:15px}
+
+/* download band */
+.band{background:linear-gradient(135deg,#3b1a5e,#17082b 60%);border:1px solid var(--line);border-radius:26px;
+  padding:44px 34px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+@media(max-width:860px){.band{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.band img{width:110px;height:110px;border-radius:24px;border:1px solid var(--line)}
+.band h2{margin-bottom:8px}.band p{color:var(--muted);margin:0;line-height:1.7;max-width:520px}
+
+footer{border-top:1px solid rgba(245,196,81,.16);padding:38px 0 110px;position:relative;z-index:1;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-start;justify-content:space-between}
+footer a{text-decoration:none} footer a:hover{color:var(--gold2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600}
+
+/* sticky mobile bar */
+.stickybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;
+  background:rgba(23,8,43,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;
+  padding:10px 12px;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.stickybar img{width:42px;height:42px;border-radius:11px}
+.stickybar .t{font-weight:800;font-size:14px;line-height:1.25}.stickybar .t small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.stickybar .gplay{margin-left:auto;padding:8px 13px}
+@media(max-width:760px){.stickybar{display:flex} footer{padding-bottom:120px}}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(10,2,20,.92);z-index:100;display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(1100px,96vw);border-radius:16px;border:1px solid var(--line)}
+.lightbox button{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#17082b;color:var(--gold2);font-size:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="suits" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <img src="assets/icon-192.png" alt="TrumpBoli app icon — crowned spade with Ace, King and Queen cards">
+      <span>TrumpBoli<small>CALLBREAK · TASH</small></span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="#how">How to Play</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="gplay" style="margin-left:auto" href="https://play.google.com/store/apps/details?id=com.trumpboli.game" target="_blank" rel="noopener" aria-label="Download on Google Play">
+      <svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d2ff" d="M3 1.5v23c0 .6.7 1 1.2.6l15-11.5c.4-.3.4-1 0-1.3L4.2.9C3.7.5 3 .9 3 1.5z"/><path fill="#ffe100" d="M17.4 9.3 4.2.9C3.7.5 3 .9 3 1.5v3.2l14.4 4.6z"/><path fill="#ff3a44" d="M17.4 16.7 3 21.3v3.2c0 .6.7 1 1.2.6l13.2-8.4z"/></svg>
+      <span><span class="small">Download on</span><span class="big">Google Play</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <img class="hero-icon" src="assets/icon-512.webp" alt="TrumpBoli: Callbreak Card Game icon">
+        <span class="eyebrow">♠ 4-Player Callbreak · Tash ♠</span>
+        <h1>TrumpBoli:<br><span class="gold">Callbreak</span> Card Game</h1>
+        <p class="sub">Bid &amp; Choose Your Trump</p>
+        <p class="lede">The classic South Asian trick-taking game, reimagined. Auction the trump suit before every deal — or play classic Spades Callbreak — against smart bots offline, real players online, or friends in a private room with live voice chat.</p>
+        <div class="pills">
+          <span class="pill">♠ Offline &amp; Online</span><span class="pill">👥 Friend Rooms</span><span class="pill">🎙️ Voice Chat</span><span class="pill">🌍 10 Languages</span>
+        </div>
+        <div class="cta-row">
+          <a class="gplay large" href="https://play.google.com/store/apps/details?id=com.trumpboli.game" target="_blank" rel="noopener" aria-label="Download on Google Play">
+            <svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d2ff" d="M3 1.5v23c0 .6.7 1 1.2.6l15-11.5c.4-.3.4-1 0-1.3L4.2.9C3.7.5 3 .9 3 1.5z"/><path fill="#ffe100" d="M17.4 9.3 4.2.9C3.7.5 3 .9 3 1.5v3.2l14.4 4.6z"/><path fill="#ff3a44" d="M17.4 16.7 3 21.3v3.2c0 .6.7 1 1.2.6l13.2-8.4z"/></svg>
+            <span><span class="small">Download on</span><span class="big">Google Play</span></span>
+          </a>
+          <a href="#screenshots" style="font-weight:800;color:var(--gold2);text-decoration:none">See screenshots ↓</a>
+        </div>
+        <div class="meta-row">
+          <span>📱 <b>Android</b></span><span>🆓 <b>Free to play</b></span><span>🔞 <b>18+ adults</b></span><span>📶 <b>Works offline</b></span>
+        </div>
+      </div>
+
+      <div class="screen-card reveal in">
+        <div class="badge-float">★ Bid · Trump · Win</div>
+        <div class="screen-frame" id="carousel">
+          <button class="arrow prev" id="prevBtn" aria-label="Previous screenshot">‹</button>
+          <img class="shot" id="mainShot" src="screenshots/shot-1.webp" alt="TrumpBoli gameplay — choose your trump card and maximum bid at a 4-player table">
+          <button class="arrow next" id="nextBtn" aria-label="Next screenshot">›</button>
+          <div class="screen-caption">
+            <div><strong id="shotTitle">Bid &amp; Choose Your Trump</strong><br><span id="shotDesc">Auction the trump suit before every deal · 4 players, 5 rounds</span></div>
+            <div class="dots" id="dots" aria-label="Screenshot navigation"></div>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 0">Tap a screenshot to enlarge · Actual game screens</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE GRAPHIC -->
+  <div class="wrap reveal">
+    <img class="feature-graphic" src="assets/feature-graphic.webp" alt="TrumpBoli feature graphic — 4-player Callbreak, bid and choose your trump, offline and online, friend rooms, voice chat" width="1024" height="500" loading="lazy">
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Inside the <span class="gold">table</span></h2>
+        <p class="section-sub">Real screens from the game — the trump-bid auction, live voice tables, friend rooms, instant quick-match and the leaderboard. Click any screen to view it large.</p>
+      </div>
+      <div class="thumbs reveal" id="thumbs"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="padding-top:8px">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Three ways to <span class="gold">play</span></h2>
+        <p class="section-sub">No waiting around for a full table you don’t want, and no forced ads between games. Pick your table.</p>
+      </div>
+      <div class="grid grid3">
+        <article class="card reveal"><div class="ico">🤖</div><h3>Practice — Offline</h3><p>Play a full 4-player game against bots anywhere, even in airplane mode. Perfect for learning bidding and trump strategy.</p></article>
+        <article class="card reveal"><div class="ico">⚡</div><h3>Play Online — Quick Match</h3><p>Instant matchmaking against real players. If you’d rather not wait, smart bots backfill the table so the game starts right away.</p></article>
+        <article class="card reveal"><div class="ico">👥</div><h3>Play With Friends</h3><p>Create a private room and share a 6-digit code or an invite link. Your friends join your table — instantly, from anywhere.</p></article>
+        <article class="card reveal"><div class="ico">♠</div><h3>Trump-Bid Mode</h3><p>Our signature twist: before every deal, auction your trump suit and set your maximum bid. Classic Spades Callbreak is included too, with 1–10 rounds.</p></article>
+        <article class="card reveal"><div class="ico">🎙️</div><h3>Live Voice Chat</h3><p>Talk strategy — and bluff — with peer-to-peer voice chat right at the table. No external apps, no juggling calls.</p></article>
+        <article class="card reveal"><div class="ico">🏆</div><h3>Leaderboard &amp; Gems</h3><p>Climb the gem-ranked leaderboard, earn rewards as you win, and prove who really runs the table among your friends.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="how" style="padding-top:8px">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>How a game <span class="gold">works</span></h2>
+        <p class="section-sub">Four players. One 52-card deck. Every hand is a negotiation.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="num">1</span><h3>Bid your trump</h3><p>In Trump-Bid Callbreak you pick your trump suit and your maximum bid. Highest bidder sets trump for the round — then everyone plays to make or break that bid.</p></div>
+        <div class="step reveal"><span class="num">2</span><h3>Win your tricks</h3><p>Follow suit if you can, trump when it counts, and count the cards. Win at least the tricks you promised — no more, no less in classic scoring.</p></div>
+        <div class="step reveal"><span class="num">3</span><h3>Top the table</h3><p>Scores settle after each round over 1–10 rounds. Highest total takes the table — and the bragging rights (and the gems).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Play in <span class="gold">your language</span></h2>
+        <p class="section-sub">TrumpBoli is fully localised in 10 languages — menus, bidding and the whole table, in the language you think in.</p>
+      </div>
+      <div class="langs reveal">
+        <span class="lang">🇮🇳 English</span><span class="lang">हिन्दी Hindi</span><span class="lang">বাংলা Bengali</span><span class="lang">नेपाली Nepali</span><span class="lang">اردو Urdu</span><span class="lang">தமிழ் Tamil</span><span class="lang">తెలుగు Telugu</span><span class="lang">मराठी Marathi</span><span class="lang">ગુજરાતી Gujarati</span><span class="lang">ਪੰਜਾਬੀ Punjabi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap" style="max-width:820px">
+      <div class="reveal">
+        <h2>Questions, <span class="gold">answered</span></h2>
+        <p class="section-sub">Everything you need before your first deal.</p>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Is TrumpBoli free?</summary><p>Yes — TrumpBoli is free to download and play on Android, including offline practice against bots. Optional rewarded videos can unlock extra in-game currency, and you can play the complete game without ever watching one.</p></details>
+        <details><summary>Can I play without internet?</summary><p>Yes. Practice mode plays a full game against bots offline — it works in airplane mode. Online quick-match and friend rooms need a connection.</p></details>
+        <details><summary>How do friend rooms work?</summary><p>Create a room, then share its 6-digit code or invite link. Friends enter the code or tap the link and land straight at your table. Empty seats are filled by smart bots if you want to start immediately.</p></details>
+        <details><summary>What is Trump-Bid mode?</summary><p>TrumpBoli’s signature mode: before every deal, players bid on which suit becomes trump. The highest bidder chooses trump and sets the target. Prefer the classic? Classic Spades Callbreak with 1–10 rounds is also built in.</p></details>
+        <details><summary>Which languages are supported?</summary><p>English, Hindi, Bengali, Nepali, Urdu, Tamil, Telugu, Marathi, Gujarati and Punjabi — 10 languages in total.</p></details>
+        <details><summary>Who can play?</summary><p>TrumpBoli is intended for adults aged 18 and over. Please play responsibly.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD BAND -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="band reveal">
+        <img src="assets/icon-512.webp" alt="TrumpBoli app icon">
+        <div>
+          <h2>Your seat at the table<br>is <span class="gold">waiting.</span></h2>
+          <p>Download TrumpBoli free on Google Play and deal your first hand in under a minute — offline, online, or with friends.</p>
+        </div>
+        <a class="gplay large" href="https://play.google.com/store/apps/details?id=com.trumpboli.game" target="_blank" rel="noopener" aria-label="Download on Google Play">
+          <svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d2ff" d="M3 1.5v23c0 .6.7 1 1.2.6l15-11.5c.4-.3.4-1 0-1.3L4.2.9C3.7.5 3 .9 3 1.5z"/><path fill="#ffe100" d="M17.4 9.3 4.2.9C3.7.5 3 .9 3 1.5v3.2l14.4 4.6z"/><path fill="#ff3a44" d="M17.4 16.7 3 21.3v3.2c0 .6.7 1 1.2.6l13.2-8.4z"/></svg>
+          <span><span class="small">Download on</span><span class="big">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;gap:12px;align-items:center">
+      <img src="assets/icon-192.png" alt="" width="44" height="44" style="border-radius:11px;border:1px solid var(--line)">
+      <div><strong style="color:var(--cream)">TrumpBoli: Callbreak Card Game</strong><br><span>By Mahan Studio · Made for Callbreak &amp; Tash lovers · 18+</span></div>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://trumpboli.web.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://trumpboli.web.app/terms.html" target="_blank" rel="noopener">Terms of Use</a>
+      <a href="mailto:mahanstudiodev@gmail.com">Contact</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p style="width:100%;margin:6px 0 0;font-size:12.5px">© 2026 Mahan Studio. Google Play and the Google Play logo are trademarks of Google LLC. TrumpBoli is a free-to-play card game for adults (18+); play responsibly.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile download bar -->
+<div class="stickybar">
+  <img src="assets/icon-192.png" alt="">
+  <div class="t">TrumpBoli<small>Callbreak Card Game · Free</small></div>
+  <a class="gplay" href="https://play.google.com/store/apps/details?id=com.trumpboli.game" target="_blank" rel="noopener" aria-label="Download on Google Play">
+    <svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d2ff" d="M3 1.5v23c0 .6.7 1 1.2.6l15-11.5c.4-.3.4-1 0-1.3L4.2.9C3.7.5 3 .9 3 1.5z"/><path fill="#ffe100" d="M17.4 9.3 4.2.9C3.7.5 3 .9 3 1.5v3.2l14.4 4.6z"/><path fill="#ff3a44" d="M17.4 16.7 3 21.3v3.2c0 .6.7 1 1.2.6l13.2-8.4z"/></svg>
+    <span><span class="small">Download on</span><span class="big" style="font-size:15px">Google Play</span></span>
+  </a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged screenshot">
+  <button id="lbClose" aria-label="Close">✕</button>
+  <img id="lbImg" src="" alt="Enlarged TrumpBoli screenshot">
+</div>
+
+<script>
+const shots=[
+ {src:"screenshots/shot-1.webp",title:"Bid & Choose Your Trump",desc:"Auction the trump suit before every deal · 4 players, 5 rounds",alt:"TrumpBoli gameplay — choose your trump card and maximum bid at a 4-player table"},
+ {src:"screenshots/shot-2.webp",title:"Live Voice Chat at the Table",desc:"Talk strategy with peer-to-peer voice — no external apps",alt:"TrumpBoli voice chat table with players talking live during a game"},
+ {src:"screenshots/shot-3.webp",title:"Two Game Modes",desc:"Classic Spades vs. Trump-Bid · 1–10 rounds",alt:"TrumpBoli two game modes — Classic Spades and Trump-Bid Callbreak"},
+ {src:"screenshots/shot-4.webp",title:"Offline, Online & With Friends",desc:"Works in airplane mode · instant quick-match · private tables",alt:"TrumpBoli home screen with Practice, Play Online and Play With Friend modes"},
+ {src:"screenshots/shot-5.webp",title:"Private Friend Rooms",desc:"6-digit code or invite link · smart bots fill empty seats",alt:"TrumpBoli friend room screen — create a room and invite friends with a code"},
+ {src:"screenshots/shot-6.webp",title:"Instant Online Quick-Match",desc:"Real players matched in seconds — zero waiting",alt:"TrumpBoli online quick-match — instant matchmaking against real players"},
+ {src:"screenshots/shot-7.webp",title:"10 Languages",desc:"English, Hindi, Bengali, Nepali, Urdu, Tamil, Telugu, Marathi, Gujarati, Punjabi",alt:"TrumpBoli available in 10 languages including Hindi, Bengali, Tamil and Telugu"},
+ {src:"screenshots/shot-8.webp",title:"Leaderboard & Gems",desc:"Gem-ranked leaderboard — climb, win, repeat",alt:"TrumpBoli gem-ranked leaderboard"}
+];
+const main=document.getElementById('mainShot'),tEl=document.getElementById('shotTitle'),dEl=document.getElementById('shotDesc'),
+      dotsEl=document.getElementById('dots'),thumbsEl=document.getElementById('thumbs');
+let i=0,timer;
+shots.forEach((s,k)=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show screenshot '+(k+1)+': '+s.title);
+  if(k===0)b.className='on';b.addEventListener('click',()=>{go(k);restart()});dotsEl.appendChild(b);
+  const f=document.createElement('figure');f.className='thumb'+(k===0?' on':'');f.tabIndex=0;
+  f.innerHTML='<img src="'+s.src+'" alt="'+s.alt+'" loading="lazy"><figcaption>'+(k+1)+'. '+s.title+'</figcaption>';
+  f.addEventListener('click',()=>{go(k);openLb(s);restart()});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k);openLb(s)}});
+  thumbsEl.appendChild(f);
+});
+function go(n){
+  i=(n+shots.length)%shots.length;
+  main.style.opacity=0;
+  setTimeout(()=>{main.src=shots[i].src;main.alt=shots[i].alt;tEl.textContent=shots[i].title;dEl.textContent=shots[i].desc;main.style.opacity=1},160);
+  main.style.transition='opacity .16s ease';
+  [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  [...thumbsEl.children].forEach((f,k)=>f.classList.toggle('on',k===i));
+}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(i+1),4500)}
+document.getElementById('prevBtn').onclick=()=>{go(i-1);restart()};
+document.getElementById('nextBtn').onclick=()=>{go(i+1);restart()};
+document.getElementById('carousel').addEventListener('mouseenter',()=>clearInterval(timer));
+document.getElementById('carousel').addEventListener('mouseleave',restart);
+restart();
+/* lightbox */
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+function openLb(s){lbImg.src=s.src;lbImg.alt=s.alt;lb.classList.add('open')}
+main.addEventListener('click',()=>openLb(shots[i]));
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
